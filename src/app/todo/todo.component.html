@@ -1,0 +1,11 @@
+<div class="text-lg border-b p-2">Todo List <select (change)="changeSelection($event)">
+        <option value="all">All</option>
+        <option value="true">Complete</option>
+        <option value="false">Not Complete</option>
+    </select></div>
+<ul>
+    @for (item of todoList; track $index) {
+    <li [style.text-decoration]="item.completed ? 'line-through' : 'none'">{{item.id}}. {{item.title}}</li>
+}
+
+</ul>
